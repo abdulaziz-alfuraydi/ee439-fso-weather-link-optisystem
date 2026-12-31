@@ -1,5 +1,7 @@
 # 10 Gbps Free-Space Optics (FSO) Weather-Resilient Link (`OptiSystem 24` + `Python`)
 
+[![EE 439 FSO CI](https://github.com/abdulaziz-alfuraydi/ee439-fso-weather-link-optisystem/actions/workflows/ci.yml/badge.svg)](https://github.com/abdulaziz-alfuraydi/ee439-fso-weather-link-optisystem/actions/workflows/ci.yml)
+
 **Author:** Abdulaziz Mohammed Alfuraydi — B.Sc. Electrical Engineering (Communications & Electronics), Majmaah University (Expected Jan 2027)  
 **Stack:** `OptiSystem 24` · `Python 3` · `1550 nm C-Band FSO` · `Link-Budget Physics`
 
@@ -13,7 +15,7 @@ Design, analytical verification, and weather stress-testing of a **`10 Gbps`**, 
 
 - Verifies geometrical divergence loss (`L_geo = -20 log10(D_r / (D_t + θL))`) plus atmospheric Mie-scattering attenuation to **`0.00 dB` agreement** between Python theory and OptiSystem 24 Optical Power Meters.
 - Stress-tests the baseline link (`10 dBm` laser, `15 cm` receiver aperture, `2 mrad` divergence) until `10 dB/km` moderate fog collapses the eye (`Q = 2.09`, `BER = 1.85%`).
-- Rescues the link in the exact same `10 dB/km` fog by engineering **`+10.02 dB`** of extra margin (`+4.00 dB` TX power to `14 dBm` + `+6.02 dB` from doubling receiver aperture `15 cm → 30 cm`), restoring **`Q = 20.08`**.
+- Rescues the link in the exact same `10 dB/km` fog by engineering **`+10.02 dB`** of extra scenario margin (`+4.00 dB` TX power to `14 dBm` at eye-safe `1550 nm` C-band + `+6.02 dB` from doubling receiver diameter `15 cm → 30 cm`), restoring **`Q = 20.08`** against the `Q ≥ 6` design criterion *(simulation-to-theory parity, not outdoor field measurement)*.
 
 ---
 
@@ -40,4 +42,5 @@ Design, analytical verification, and weather stress-testing of a **`10 Gbps`**, 
 
 ```bash
 python scripts/fso_link_budget.py
+python -m unittest discover -s tests -v
 ```
